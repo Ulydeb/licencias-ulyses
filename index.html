@@ -245,6 +245,7 @@ td select[data-estado="Pagada y entregada"]{color:var(--ok);border-color:rgba(11
 
   <section class="reg">
     <div class="reg-h"><h2>Registro</h2><span class="note" id="regCount"></span></div>
+    <div id="resumen" style="margin:4px 0 14px;font:12.5px/1.7 var(--f-mono);color:var(--muted)"></div>
     <div class="tablewrap"><table>
       <thead><tr><th>N.º</th><th>Fecha</th><th>Tipo</th><th>Beat</th><th>Artista</th><th>Precio</th><th>Estado</th><th></th></tr></thead>
       <tbody id="reg"></tbody>
@@ -590,7 +591,25 @@ $("#form").addEventListener("submit", async e => {
 });
 
 /* ---------- registro ---------- */
+function resumen(){
+  const el = $("#resumen"), m = {};
+  for(const r of registro){
+    if(r.origen==="sorteo" || !r.fecha) continue;
+    const mes = r.fecha.slice(0,7), mon = r.moneda==="ARS" ? "$" : "USD ", p = Number(r.precio)||0;
+    const o = ((m[mes] = m[mes]||{})[mon] = m[mes][mon]||{cob:0, pen:0, n:0});
+    o.n++; if(r.estado==="Pagada y entregada") o.cob += p; else o.pen += p;
+  }
+  const meses = Object.keys(m).sort().reverse();
+  el.hidden = !meses.length;
+  el.innerHTML = "";
+  for(const mes of meses){
+    const [y,mm] = mes.split("-"), d = document.createElement("div");
+    d.textContent = `${mm}/${y} · ` + Object.entries(m[mes]).map(([mon,o]) => `${mon}${num(o.cob)} cobrado, ${mon}${num(o.pen)} por cobrar (${o.n})`).join(" · ");
+    el.append(d);
+  }
+}
 function pintarRegistro(){
+  resumen();
   const tb = $("#reg"); tb.innerHTML = "";
   const rows = [...registro].sort((a,b) => (b.code||"").localeCompare(a.code||""));
   $("#regEmpty").hidden = rows.length > 0;
@@ -619,7 +638,17 @@ function pintarRegistro(){
     });
     const bm = document.createElement("button"); bm.type = "button"; bm.className = "btn ghost small"; bm.textContent = "Mail";
     bm.addEventListener("click", () => { fijarMail(r); $(".mailbox").scrollIntoView({block:"nearest"}); render(); });
-    td[7].append(b, " ", bm);
+    const bc = document.createElement("button"); bc.type = "button"; bc.className = "btn ghost small"; bc.textContent = "Compartir";
+    bc.addEventListener("click", async () => {
+      try{
+        const blob = hacerPDF(r);
+        if(r.huella && await sha256(blob) !== r.huella) return aviso(`Ojo: el PDF ${r.code} que se generó ahora no coincide con la huella registrada. Usá el que mandaste antes.`, "bad");
+        const f = new File([blob], archivo(r), {type:"application/pdf"});
+        if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:r.code, text:`Licencia ${r.code} · ${r.beat}`}); aviso(`Licencia ${r.code} compartida.`, "ok"); }
+        else { await bajar(r, blob); aviso("Este navegador no permite compartir archivos: se bajó el PDF.", "ok"); }
+      }catch(err){ if(err?.name !== "AbortError") aviso("No se pudo compartir el PDF.", "bad"); }
+    });
+    td[7].append(b, " ", bc, " ", bm);
     tb.append(tr);
   }
 }
@@ -728,7 +757,7 @@ $("#catalogo").addEventListener("change", () => { ponerPrecio(); render(); });
 $("#moneda").addEventListener("change", () => { ponerPrecio(); render(); });
 $("#origen").addEventListener("change", () => { ponerPrecio(); render(); });
 $("#fecha").addEventListener("change", () => { siguiente(); render(); });
-$("#form").addEventListener("input", e => { e.target.classList.remove("missing"); mailFijo = null; render(); });
+$("#form").addEventListener("input", e => { if(e.target.id === "a_guardado") return; e.target.classList.remove("missing"); mailFijo = null; render(); });
 $("#limpiar").addEventListener("click", () => {
   for(const id of ["a_nombre","a_artistico","a_doc","a_email","beat","bpm","master"]) $("#"+id).value = "";
   $("#anteriores").value = "0"; $("#rondas").value = "2"; $("#plazo").value = "15"; aviso(""); render();
