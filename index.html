@@ -1,0 +1,833 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#04070d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
+<title>Licencias ulyses.flp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* Layout: cabecera con el agujero negro de la marca; formulario en pasos a la izquierda, hoja del contrato a la derecha; registro abajo. Look oscuro fijo, espacio profundo, un solo acento azul hielo. */
+:root{
+  color-scheme:dark;
+  --bg:#04070d; --bg-2:#070c17;
+  --surface:rgba(150,180,230,.035); --surface-2:rgba(150,180,230,.06);
+  --line:rgba(160,190,240,.11); --line-2:rgba(160,190,240,.22);
+  --fg:#e9eef7; --muted:#8b97ac; --faint:#5c687d;
+  --accent:#a6d4ff; --accent-2:#62b0ff; --accent-ink:#03101f; --halo:rgba(98,176,255,.16);
+  --ok:#73d9ad; --warn:#efc774; --bad:#ff9090;
+  --paper:#f8f9fb; --ink:#141821; --ink-muted:#626b7b; --ink-line:#dfe3ea;
+  --f-mark:"Michroma",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 78% -120px,rgba(70,120,210,.16),transparent 70%),radial-gradient(700px 500px at -10% 110%,rgba(40,70,140,.10),transparent 70%);
+  background-attachment:fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 64px}
+.wrap{max-width:1220px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+/* Cabecera */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding-top:12px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.eyebrow{font:400 10.5px/1 var(--f-mark);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 clamp(24px,3.4vw,34px)/1.15 var(--f-mark);letter-spacing:.04em;margin:12px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.status{font:400 12px/1.3 var(--f-mono);color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 3px rgba(115,217,173,.14)}
+.dot.bad{background:var(--bad)}
+#hole{width:min(300px,38vw);height:auto;aspect-ratio:300/150;max-width:100%;display:block}
+@media (max-width:560px){.hero{grid-template-columns:minmax(0,1fr)}#hole{width:100%;max-width:340px;order:-1;margin-inline:auto}}
+
+/* Tus datos */
+.prod{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.prod summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+.prod summary::-webkit-details-marker{display:none}
+.prod summary .who{display:flex;align-items:center;gap:12px;min-width:0}
+.prod summary .lbl{font:400 10px var(--f-mark);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.prod summary .hint{color:var(--fg);font-size:14px;overflow-wrap:anywhere}
+.prod summary .edit{font-size:13px;color:var(--accent)}
+.prod[open] summary .edit{color:var(--muted)}
+.prod .body{padding:4px 18px 18px;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line)}
+.prod .body .fields{padding-top:14px}
+
+/* Grilla principal */
+.grid{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{display:flex;flex-direction:column;gap:30px;min-width:0}
+.step{display:flex;flex-direction:column;gap:16px}
+.step-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.step-h .n{font:400 11px var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.step-h h2{font:400 12px/1 var(--f-mark);letter-spacing:.22em;text-transform:uppercase;margin:0;color:var(--fg)}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fields .full{grid-column:1/-1}
+@media (max-width:460px){.fields{grid-template-columns:minmax(0,1fr)}}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.02em;color:var(--muted);min-width:0}
+input,select{font:15px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0;transition:border-color .15s,box-shadow .15s,background .15s}
+input:hover,select:hover{border-color:var(--line-2)}
+input:focus,select:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px var(--halo);background:var(--surface-2)}
+input[readonly]{color:var(--accent);font-family:var(--f-mono);font-size:14px;background:transparent}
+input.missing{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,144,144,.12)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+select option{background:var(--bg-2);color:var(--fg)}
+
+/* Tipos de licencia */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.types button{position:relative;text-align:left;display:flex;flex-direction:column;gap:3px;padding:14px 14px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:inherit;transition:border-color .15s,background .15s,box-shadow .15s}
+.types button:hover{border-color:var(--line-2);background:var(--surface-2)}
+.types .tn{font:400 10.5px var(--f-mark);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.types .tp{font:600 20px/1.2 var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.types .td{font-size:12px;color:var(--faint)}
+.types button::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;border:1px solid var(--line-2)}
+.types button[aria-pressed="true"]{border-color:rgba(166,212,255,.55);background:linear-gradient(180deg,rgba(98,176,255,.10),rgba(98,176,255,.03));box-shadow:0 0 0 3px var(--halo)}
+.types button[aria-pressed="true"] .tn{color:var(--accent)}
+.types button[aria-pressed="true"]::after{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px var(--accent-2)}
+.types button:disabled{opacity:.32;cursor:not-allowed}
+.types button:focus-visible,.btn:focus-visible,.prod summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Botones */
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:4px}
+.btn{font:400 11px/1 var(--f-mark);letter-spacing:.2em;text-transform:uppercase;border-radius:10px;padding:15px 20px;cursor:pointer;border:1px solid transparent;background:linear-gradient(180deg,#bfe0ff,#7cbcff);color:var(--accent-ink);box-shadow:0 8px 30px -10px rgba(98,176,255,.55);transition:transform .12s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px -10px rgba(98,176,255,.7)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line-2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.small{padding:10px 14px;font-size:10px}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.msg{font-size:13.5px;min-height:1.2em;margin:0}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+
+/* Hoja */
+.side{position:sticky;top:max(16px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:14px;min-width:0}
+.sheetbar{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.code{font:500 20px/1 var(--f-mono);color:var(--accent);letter-spacing:.02em}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(20px,4.5vw,48px);max-height:calc(100vh - 210px);min-height:320px;overflow:auto;font:13.5px/1.6 var(--f-body);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -20px rgba(0,0,0,.7)}
+.sheet .s-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.sheet .s-brand{font:400 10px var(--f-mark);letter-spacing:.28em;text-transform:uppercase;color:var(--ink)}
+.sheet .s-code{font:500 11px var(--f-mono);color:var(--ink-muted)}
+.sheet h3{font:400 17px/1.3 var(--f-mark);letter-spacing:.06em;margin:22px 0 18px;text-transform:uppercase}
+.sheet .kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 18px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--ink-line)}
+.sheet .kv b{font:500 10px/1.9 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+@media (max-width:520px){.sheet .kv{grid-template-columns:minmax(0,1fr);gap:2px}.sheet .kv b{margin-top:8px}}
+.sheet h4{font:600 13.5px var(--f-body);margin:18px 0 5px}
+.sheet h4 span{font:500 11px var(--f-mono);color:var(--ink-muted);margin-right:8px}
+.sheet p{margin:0 0 7px}
+.sheet ul{margin:0 0 7px;padding-left:20px}
+.sheet li{margin-bottom:2px}
+.sheet .ph{background:#fff0bf;box-shadow:0 0 0 1px #f0d88a inset;border-radius:3px;padding:0 4px;color:#6a5310}
+
+/* Correo */
+.mailbox{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.mailbox summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px}
+.mailbox summary::-webkit-details-marker{display:none}
+.mailbox summary span{font:400 10px var(--f-mark);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.mail{font:13.5px/1.6 var(--f-body);color:var(--fg);padding:14px 16px 16px;white-space:pre-wrap;margin:0;border-top:1px solid var(--line);user-select:all}
+
+/* Registro */
+.reg{display:flex;flex-direction:column;gap:14px}
+.reg-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.reg-h h2{font:400 12px var(--f-mark);letter-spacing:.22em;text-transform:uppercase;margin:0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th{font:400 10px var(--f-mark);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 10px 12px}
+td{padding:12px 10px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--surface)}
+td.mono{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent)}
+td.num{font-variant-numeric:tabular-nums}
+td.sub{color:var(--muted)}
+.pill{font:400 9.5px var(--f-mark);letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+td select{padding:6px 30px 6px 12px;font-size:12.5px;border-radius:99px;width:auto}
+td select[data-estado="Enviada"]{color:var(--warn);border-color:rgba(239,199,116,.35)}
+td select[data-estado="Aceptada"]{color:var(--accent);border-color:rgba(166,212,255,.35)}
+td select[data-estado="Pagada y entregada"]{color:var(--ok);border-color:rgba(115,217,173,.35)}
+/* Artistas guardados */
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick select{flex:1 1 220px;width:auto}
+.pick .msg{flex-basis:100%}
+.empty{color:var(--muted);font-size:14px;padding:22px 0;margin:0;text-align:center;border:1px dashed var(--line);border-radius:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover{transform:none}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">ulyses.flp</div>
+      <h1>Emisor de <em>licencias</em></h1>
+      <div class="status"><span class="dot" id="dbdot"></span><span id="dbtext">Conectando el registro…</span></div>
+    </div>
+    <canvas id="hole" width="300" height="150" aria-hidden="true"></canvas>
+  </header>
+
+  <details class="prod" id="prodCard">
+    <summary>
+      <span class="who"><span class="lbl">Productor</span><span class="hint" id="prodHint">Completá tus datos una vez: van en todas las licencias</span></span>
+      <span class="edit">Editar</span>
+    </summary>
+    <div class="body">
+      <div class="fields">
+        <label class="full">Nombre completo<input id="p_nombre" autocomplete="off"></label>
+        <label>DNI<input id="p_dni" inputmode="numeric" autocomplete="off"></label>
+        <label>Ciudad (tribunales)<input id="p_ciudad" placeholder="Ej.: Córdoba" autocomplete="off"></label>
+        <label class="full">Email<input id="p_email" type="email" autocomplete="off"></label>
+      </div>
+      <div class="actions"><button class="btn ghost small" id="saveProd" type="button">Guardar mis datos</button><span class="msg" id="prodMsg"></span></div>
+    </div>
+  </details>
+
+  <div class="grid">
+    <form id="form" novalidate>
+      <section class="step">
+        <div class="step-h"><span class="n">01</span><h2>Licencia</h2></div>
+        <div class="types" id="tipoSeg" role="group" aria-label="Tipo de licencia">
+          <button type="button" data-v="basica"><span class="tn">Básica</span><span class="tp">$15k</span><span class="td">MP3 · 50.000 streams</span></button>
+          <button type="button" data-v="premium"><span class="tn">Premium</span><span class="tp">$25k</span><span class="td">WAV + stems · 500.000 streams</span></button>
+          <button type="button" data-v="exclusiva"><span class="tn">Exclusiva</span><span class="tp">$70k</span><span class="td">Ilimitada · sale de la tienda</span></button>
+          <button type="button" data-v="personalizado"><span class="tn">Personalizado</span><span class="tp">Desde $50k</span><span class="td">Hecho desde cero · exclusivo</span></button>
+        </div>
+        <div class="fields">
+          <label>Catálogo<select id="catalogo"><option value="actual">Actual</option><option value="viejo">Catálogo viejo</option></select></label>
+          <label>Origen<select id="origen"><option value="venta">Venta</option><option value="sorteo">Sorteo (sin cargo)</option></select></label>
+          <label>Fecha<input id="fecha" type="date"></label>
+          <label>N.º de licencia<input id="codigo" readonly></label>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-h"><span class="n">02</span><h2>Artista</h2></div>
+        <div class="pick">
+          <select id="a_guardado" aria-label="Artista guardado"><option value="">Artista nuevo</option></select>
+          <button class="btn ghost small" id="saveArt" type="button">Guardar artista</button>
+          <button class="btn ghost small" id="delArt" type="button" hidden>Borrar</button>
+          <p class="msg" id="artMsg" role="status"></p>
+        </div>
+        <div class="fields">
+          <label class="full">Nombre real completo<input id="a_nombre" autocomplete="off"></label>
+          <label>Nombre artístico<input id="a_artistico" autocomplete="off"></label>
+          <label>País<input id="a_pais" value="Argentina" autocomplete="off"></label>
+          <label>Documento<select id="a_docTipo"><option>DNI</option><option>Pasaporte</option><option>Cédula</option></select></label>
+          <label>Número<input id="a_doc" autocomplete="off"></label>
+          <label class="full">Email<input id="a_email" type="email" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-h"><span class="n">03</span><h2 id="beatH">Beat y precio</h2></div>
+        <div class="fields">
+          <label class="full"><span id="beatLbl">Título del beat</span><input id="beat" autocomplete="off"></label>
+          <label>BPM<input id="bpm" inputmode="numeric" autocomplete="off"></label>
+          <label>Moneda<select id="moneda"><option>ARS</option><option>USD</option></select></label>
+          <label class="full" id="precioLbl"><span id="precioTxt">Precio</span><input id="precio" inputmode="decimal" autocomplete="off"></label>
+          <label id="rondasLbl" hidden>Rondas de cambios incluidas<input id="rondas" inputmode="numeric" value="2"></label>
+          <label id="plazoLbl" hidden>Plazo de entrega (días)<input id="plazo" inputmode="numeric" value="15"></label>
+          <label class="full" id="antLbl" hidden>Licencias no exclusivas ya vendidas de este beat<input id="anteriores" inputmode="numeric" value="0"></label>
+          <label class="full" id="masterLbl" hidden>% de regalías del máster para vos (opcional)<input id="master" inputmode="decimal" placeholder="Vacío = sin regalías de máster"></label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="btn" id="emitir" type="submit">Emitir y bajar PDF</button>
+        <button class="btn ghost small" id="limpiar" type="button">Limpiar artista y beat</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+
+    <aside class="side">
+      <div class="sheetbar"><span class="code" id="codeBig">UL-…</span><span class="note">Vista previa · lo resaltado falta completar</span></div>
+      <article class="sheet" id="sheet" aria-label="Vista previa del contrato"></article>
+      <details class="mailbox">
+        <summary><span id="mailLbl">Correo para mandarla</span><button class="btn ghost small" id="copyMail" type="button">Copiar</button></summary>
+        <pre class="mail" id="mail"></pre>
+      </details>
+    </aside>
+  </div>
+
+  <section class="reg">
+    <div class="reg-h"><h2>Registro</h2><span class="note" id="regCount"></span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>N.º</th><th>Fecha</th><th>Tipo</th><th>Beat</th><th>Artista</th><th>Precio</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="reg"></tbody>
+    </table></div>
+    <p class="empty" id="regEmpty">Todavía no emitiste licencias. La primera va a ser la N.º 001 del año.</p>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const TIPOS = {basica:"Licencia básica (no exclusiva)", premium:"Licencia premium (no exclusiva)", exclusiva:"Licencia exclusiva", personalizado:"Beat personalizado (exclusivo)"};
+const CORTO = {basica:"Básica", premium:"Premium", exclusiva:"Exclusiva", personalizado:"Personalizado"};
+const PRECIOS = {actual:{basica:[15000,10],premium:[25000,16],exclusiva:[70000,45],personalizado:[50000,32]}, viejo:{basica:[8000,5],exclusiva:[30000,20]}};
+const ESTADOS = ["Enviada","Aceptada","Pagada y entregada"];
+const PH = "\u0000"; // marca de campo vacío
+
+let mailFijo = null; // correo de la última licencia emitida, con su huella, hasta que se toque el formulario
+let tipo = "basica", db = null, registro = [], artistas = {}, prod = {nombre:"",dni:"",ciudad:"",email:""};
+
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- base de datos local (en este dispositivo) ---------- */
+const LS = "ul_db_v1", subs = {};
+const leerDB = () => { try{ return JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){ return {}; } };
+const grabarDB = m => localStorage.setItem(LS, JSON.stringify(m));
+const avisar = c => (subs[c]||[]).forEach(f => f());
+const snapDe = c => ({docs:Object.values(leerDB()[c]||{}).map(x => ({data:() => x}))});
+function docRef(c, id){ return {
+  async get(){ const x = (leerDB()[c]||{})[id]; return {exists:!!x, data:() => x}; },
+  async set(v){ const m = leerDB(); (m[c] = m[c]||{})[id] = v; grabarDB(m); avisar(c); },
+  async update(v){ const m = leerDB(); if(m[c]?.[id]){ Object.assign(m[c][id], v); grabarDB(m); avisar(c); } },
+  async delete(){ const m = leerDB(); if(m[c]){ delete m[c][id]; grabarDB(m); avisar(c); } }
+}; }
+const localDB = {
+  doc: p => docRef(...p.split("/")),
+  collection: c => ({
+    doc: id => docRef(c, id),
+    onSnapshot(ok){ (subs[c] = subs[c]||[]).push(() => ok(snapDe(c))); setTimeout(() => ok(snapDe(c)), 0); }
+  })
+};
+function exportarCopia(){
+  const b = new Blob([JSON.stringify(leerDB(), null, 1)], {type:"application/json"});
+  const u = URL.createObjectURL(b), a = document.createElement("a");
+  a.href = u; a.download = "copia-licencias-"+hoy()+".json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+async function importarCopia(file){
+  try{
+    const inc = JSON.parse(await file.text()), m = leerDB();
+    for(const c of Object.keys(inc)) m[c] = {...(m[c]||{}), ...inc[c]};
+    grabarDB(m); Object.keys(subs).forEach(avisar);
+    const p = (m.config||{}).productor; if(p){ prod = {...prod, ...p}; store.set("prod", prod); ponerProd(); render(); }
+    aviso("Copia importada.", "ok");
+  }catch(e){ aviso("No se pudo importar ese archivo.", "bad"); }
+}
+const num = n => Number(n||0).toLocaleString("es-AR");
+const fechaTxt = iso => { if(!iso) return PH+"fecha"; const [y,m,d] = iso.split("-"); return `${d}/${m}/${y}`; };
+const hoy = () => { const d = new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const v = (x, name) => (x && String(x).trim()) ? String(x).trim() : PH+name;
+
+/* ---------- datos del formulario ---------- */
+function leer(){
+  return {
+    tipo, catalogo:$("#catalogo").value, origen:$("#origen").value, fecha:$("#fecha").value,
+    code:$("#codigo").value,
+    art:{nombre:$("#a_nombre").value.trim(), artistico:$("#a_artistico").value.trim(), pais:$("#a_pais").value.trim(),
+         docTipo:$("#a_docTipo").value, doc:$("#a_doc").value.trim(), email:$("#a_email").value.trim()},
+    beat:$("#beat").value.trim(), bpm:$("#bpm").value.trim(), moneda:$("#moneda").value,
+    precio:$("#precio").value.trim(), anteriores:$("#anteriores").value.trim()||"0", master:$("#master").value.trim(),
+    rondas:$("#rondas").value.trim(), plazo:$("#plazo").value.trim(),
+    prod:{...prod}
+  };
+}
+
+function precioTxt(d){
+  if(d.origen==="sorteo") return "Sin cargo. Licencia otorgada por sorteo.";
+  if(!d.precio) return PH+"precio";
+  return d.moneda==="ARS" ? `$${num(d.precio)} ARS` : `USD ${num(d.precio)}`;
+}
+
+/* ---------- el contrato como estructura ---------- */
+function build(d){
+  const P = d.prod, A = d.art, sorteo = d.origen==="sorteo", pers = d.tipo==="personalizado";
+  const head = [
+    ["Licencia N.º", `${d.code||PH+"número"}  ·  Fecha: ${fechaTxt(d.fecha)}`],
+    [pers?"Productor":"Licenciante (Productor)", `${v(P.nombre,"tu nombre")}, DNI ${v(P.dni,"tu DNI")}, con nombre artístico “ulyses.flp”, email ${v(P.email,"tu email")}.`],
+    [pers?"Artista":"Licenciatario (Artista)", `${v(A.nombre,"nombre real")}, ${A.docTipo} ${v(A.doc,"número")}, nombre artístico “${v(A.artistico,"nombre artístico")}”, email ${v(A.email,"email")}, país ${v(A.pais,"país")}.`],
+    pers
+      ? ["Encargo", `Beat hecho desde cero para la canción “${v(d.beat,"título provisorio")}”${d.bpm?`, ${d.bpm} BPM`:""}. Rondas de cambios incluidas: ${v(d.rondas,"rondas")}. Plazo de entrega: ${v(d.plazo,"días")} días desde el anticipo.`]
+      : ["Beat", `“${v(d.beat,"título")}”${d.bpm?`, ${d.bpm} BPM`:""}, en adelante “el Beat”.`],
+    [pers?"Precio total":"Precio", precioTxt(d)]
+  ];
+  const S = [], add = (h, ...items) => S.push({h, items});
+  const p = text => ({t:"p", text}), li = text => ({t:"li", text});
+  const ciudad = v(P.ciudad,"tu ciudad");
+  const ley = p(`Rige la ley de la República Argentina. Para cualquier conflicto, las partes se someten a los tribunales ordinarios de ${ciudad}, renunciando a cualquier otro fuero.`);
+  const creditos = p("El Artista debe acreditar “prod. by ulyses.flp” en el título o la descripción de cada publicación y en los créditos de las plataformas que lo permitan.");
+  const usosTotal = p("Streams, ventas, videoclips, shows y radio sin límite. Sincronización en TV, publicidad, cine, series o videojuegos permitida, informando al Productor con anticipación por email.");
+  const acepta = pago => p(`El Artista acepta este contrato al responder por email, desde la dirección indicada arriba, “Leí y acepto la licencia ${d.code||PH+"número"}”${pago?` y ${pago}`:""}. ${pago?"Ambos actos juntos equivalen":"Ese acto equivale"} a su firma.`);
+  const huella = p("La aceptación se refiere al archivo PDF de este contrato cuya huella SHA-256 figura en el email de envío. Una copia con otra huella no es este contrato.");
+  const firmaOpc = p("Las partes pueden además firmarlo con firma digital, pero no hace falta para que sea válido.");
+  const publishing = extra => p(`La Canción se reparte 50 % para el Productor y 50 % para el o los autores de la letra. El Artista declarará este reparto en SADAIC u otra sociedad de gestión y en su distribuidora.${extra}`);
+
+  if(d.tipo==="basica" || d.tipo==="premium"){
+    const prem = d.tipo==="premium";
+    const alLimite = superior => [
+      p("Al llegar a los límites. Cuando la Canción llegue a cualquiera de estos límites, el Artista debe avisar al Productor y, antes de seguir explotándola, elegir una de estas opciones:"),
+      li("Renovar esta licencia, comprándola de nuevo al precio vigente. Cada renovación habilita otra vez los mismos límites, que se suman a los anteriores."),
+      li(superior),
+      p("Si no lo hace dentro de los 15 días del aviso, esta licencia queda terminada y el Productor puede pedir la baja de la Canción en las plataformas.")
+    ];
+    add("Objeto", p("El Productor otorga al Artista una licencia no exclusiva, intransferible y mundial para usar el Beat en una (1) canción nueva (“la Canción”), con letra y voz propias del Artista. El Productor puede seguir licenciando el Beat a terceros."));
+    add("Archivos entregados", p(prem
+      ? "WAV, MP3 y stems (pistas separadas) sin tag de voz. Los stems se pueden usar solo para mezclar la Canción, no para crear otro beat."
+      : "MP3 de alta calidad (320 kbps) sin tag de voz."));
+    add("Usos permitidos y límites", ...(prem ? [
+      li("Hasta 500.000 reproducciones sumadas en todas las plataformas de streaming de audio."),
+      li("Hasta 10.000 copias vendidas o descargadas (digitales o físicas)."),
+      li("Videoclips ilimitados, monetizados o no."),
+      li("Shows en vivo sin límite, incluidos shows pagos."),
+      li("Uso en redes sociales sin límite."),
+      li("Radio: hasta 2 emisoras."),
+      li("No incluye TV ni sincronización en publicidad, cine, series o videojuegos."),
+      ...alLimite("Pasar a la licencia exclusiva, si el Beat sigue disponible, pagando solo la diferencia entre el precio vigente de la exclusiva y lo que ya pagó por esta.")
+    ] : [
+      li("Hasta 50.000 reproducciones sumadas en todas las plataformas de streaming de audio (Spotify, Apple Music, YouTube Music, etc.)."),
+      li("Hasta 2.000 copias vendidas o descargadas (digitales o físicas)."),
+      li("Un (1) videoclip monetizado en YouTube u otra plataforma de video."),
+      li("Shows en vivo sin límite."),
+      li("Uso en redes sociales (Reels, TikTok, Shorts) sin límite."),
+      li("No incluye radio ni TV, sincronización en publicidad, cine, series o videojuegos."),
+      ...alLimite("Pasar a una licencia superior (premium o exclusiva, si el Beat sigue disponible), pagando solo la diferencia entre el precio vigente de esa licencia y lo que ya pagó por esta.")
+    ]));
+    add("Propiedad", p("El Productor conserva el 100 % de los derechos de autor sobre el Beat. El Artista es dueño de su letra y su interpretación. El Artista no adquiere la propiedad del Beat, solo el permiso de uso de esta licencia."));
+    add("Composición (publishing)", p("La Canción se reparte 50 % para el Productor y 50 % para el o los autores de la letra. El Artista se compromete a declarar este reparto al registrar la Canción en SADAIC u otra sociedad de gestión y en su distribuidora."));
+    add("Créditos", creditos);
+    add("Prohibiciones", p("El Artista no puede:"),
+      li("registrar el Beat ni la Canción en Content ID de YouTube ni en sistemas de huella digital similares;"),
+      li("revender, regalar o licenciar el Beat a terceros, solo o como parte de otra obra;"),
+      li("usar el Beat sin voces, ni presentarse como su autor;"),
+      li("usar el Beat en más de una canción."));
+    add("Exclusiva futura", p("Si un tercero compra la licencia exclusiva del Beat, esta licencia sigue vigente en las mismas condiciones para la Canción ya publicada."));
+    add("Incumplimiento", p(`Cualquier incumplimiento termina la licencia automáticamente${sorteo?"":", sin devolución del precio"}. El Productor puede pedir la baja de la Canción en las plataformas y reclamar los daños que correspondan.`));
+    if(!sorteo) add("Devoluciones", p("Por tratarse de archivos digitales entregados, no hay devolución una vez enviados los archivos."));
+    add("Vigencia", p("Perpetua, mientras el Artista cumpla estas condiciones."));
+    add("Ley y jurisdicción", ley);
+    add("Aceptación", acepta(sorteo?"":"pagar el precio"), huella);
+  } else if(d.tipo==="exclusiva"){
+    const n = parseInt(d.anteriores,10)||0;
+    add("Objeto", p("El Productor otorga al Artista una licencia exclusiva, mundial y perpetua para usar el Beat en una (1) canción (“la Canción”). Desde la fecha de este contrato, el Productor retira el Beat de la venta y no otorga nuevas licencias sobre él."));
+    add("Licencias anteriores", p(n===0
+      ? "Al día de hoy el Beat no fue licenciado a terceros."
+      : `Al día de hoy el Beat fue licenciado de forma no exclusiva ${n===1?"una (1) vez":n+" veces"}. Esas licencias siguen vigentes en sus propias condiciones. El Artista lo acepta y no puede reclamar contra esos licenciatarios ni contra el Productor por ellas.`));
+    add("Archivos entregados", p("WAV, MP3 y stems sin tag de voz."));
+    add("Usos permitidos", usosTotal);
+    add("Propiedad", p("El Productor conserva los derechos de autor sobre el Beat como obra musical. El Artista es dueño del máster de la Canción (la grabación final con su voz) y de su letra."));
+    add("Composición (publishing) y regalías", publishing(d.master?` El Productor recibe además el ${d.master} % de las regalías del máster.`:""));
+    add("Créditos", creditos);
+    add("Content ID", p("El Artista puede registrar la Canción terminada en Content ID, pero debe liberar sin costo cualquier reclamo sobre contenido de los licenciatarios anteriores y del Productor (por ejemplo, previews y videos de producción). No puede registrar el Beat solo, sin voces."));
+    add("Prohibiciones", p("El Artista no puede revender, sublicenciar ni ceder el Beat a terceros, ni presentarse como su autor. Para ceder este contrato a un sello o a otra persona necesita el consentimiento escrito del Productor."));
+    add("Portfolio", p("El Productor puede mostrar la Canción ya publicada en su portfolio y redes como trabajo propio, con crédito al Artista."));
+    add("Incumplimiento", p(`Si el Artista incumple, el Productor lo intimará por email. Si no lo corrige en 15 días, la licencia termina${sorteo?"":" sin devolución del precio"}, y el Productor puede pedir la baja de la Canción y reclamar los daños que correspondan.`));
+    if(!sorteo) add("Devoluciones", p("No hay devolución una vez entregados los archivos."));
+    add("Ley y jurisdicción", ley);
+    add("Aceptación", acepta(sorteo?"":"pagar el precio"), huella, firmaOpc);
+  } else {
+    add("Objeto", p("El Productor se compromete a producir un beat original a pedido del Artista (“el Beat”) y le otorga una licencia exclusiva, mundial y perpetua para usarlo en una (1) canción (“la Canción”). El Productor no vende ni licencia el Beat a nadie más."));
+    add("Referencias y proceso", p("El Artista manda sus referencias (temas, BPM, estilo) por escrito antes de empezar. El Productor entrega una primera versión dentro del plazo de entrega."));
+    add("Cambios", p(`El precio incluye ${v(d.rondas,"rondas")} rondas de cambios. Cada ronda es una lista de cambios enviada por escrito sobre la versión entregada. Las rondas extra o un cambio de idea completo se cotizan aparte.`));
+    if(!sorteo) add("Pago", p("El Artista paga el 50 % como anticipo para que empiece el trabajo y el 50 % restante antes de recibir los archivos finales. El anticipo no se devuelve una vez entregada la primera versión."));
+    add("Archivos entregados", p(`WAV, MP3 y stems sin tag de voz${sorteo?", al aprobar la versión final":", cuando se completa el pago"}.`));
+    add("Usos permitidos", usosTotal);
+    add("Propiedad", p("El Productor conserva los derechos de autor sobre el Beat como obra musical. El Artista es dueño del máster de la Canción y de su letra."));
+    add("Composición (publishing)", publishing(""));
+    add("Créditos", creditos);
+    add("Content ID y portfolio", p("El Artista puede registrar la Canción terminada en Content ID, pero no el Beat solo, y debe liberar sin costo cualquier reclamo sobre previews y videos de producción del Productor. El Productor puede mostrar la Canción ya publicada en su portfolio y redes, con crédito al Artista."));
+    add("Cancelación", p(sorteo
+      ? "Si el Artista cancela, el Productor se queda con el Beat y puede venderlo a terceros."
+      : "Si el Artista cancela antes de la primera versión, se le devuelve el anticipo. Si cancela después, el Productor se queda con el anticipo y con el Beat, y puede venderlo a terceros."));
+    add("Incumplimiento", p(`Si el Artista incumple, el Productor lo intimará por email. Si no lo corrige en 15 días, la licencia termina${sorteo?"":" sin devolución del precio"}, y el Productor puede pedir la baja de la Canción y reclamar los daños que correspondan.`));
+    add("Ley y jurisdicción", ley);
+    add("Aceptación", acepta(sorteo?"":"pagar el anticipo"), huella, firmaOpc);
+  }
+  return {title:TIPOS[d.tipo], head, sections:S};
+}
+
+/* ---------- vista previa ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const html = s => esc(s).replace(/\u0000([^,.;:”\s]+(?: [^,.;:”\s]+)*)/g, '<span class="ph">$1</span>');
+function render(){
+  const d = leer(), c = build(d);
+  let h = `<div class="s-top"><span class="s-brand">ulyses.flp</span><span class="s-code">${esc(d.code||"")}</span></div><h3>${esc(c.title)}</h3><div class="kv">`;
+  for(const [k,val] of c.head) h += `<b>${esc(k)}</b><div>${html(val)}</div>`;
+  h += `</div>`;
+  c.sections.forEach((s,i) => {
+    h += `<h4><span>${String(i+1).padStart(2,"0")}</span>${esc(s.h)}</h4>`;
+    let inList = false;
+    for(const it of s.items){
+      if(it.t==="li"){ if(!inList){ h+="<ul>"; inList=true; } h += `<li>${html(it.text)}</li>`; }
+      else { if(inList){ h+="</ul>"; inList=false; } h += `<p>${html(it.text)}</p>`; }
+    }
+    if(inList) h += "</ul>";
+  });
+  $("#sheet").innerHTML = h;
+  $("#codeBig").textContent = d.code || "UL-…";
+  $("#mail").textContent = mailFijo || correo(d);
+  if(!mailFijo) $("#mailLbl").textContent = "Correo para mandarla";
+  elegirArtista(d.art);
+  store.set("borrador", {...d, prod:undefined});
+}
+
+function correo(d){
+  const nom = d.art.artistico || d.art.nombre || "[nombre]";
+  const code = d.code || "[número]";
+  const beat = d.beat || "[beat]";
+  const pers = d.tipo==="personalizado";
+  const hu = `Huella SHA-256 del PDF adjunto (sirve para comprobar que nadie lo modificó):\n${d.huella || "[se calcula al emitir]"}\n\n`;
+  let t = pers
+    ? `Asunto: Beat personalizado ${code} – “${beat}” – ulyses.flp\n\nHola ${nom}!\n\nTe adjunto el contrato N.º ${code} del beat personalizado para “${beat}”. Leelo con atención: ahí están las rondas de cambios, el plazo, los usos y los créditos.\n\nPara confirmarlo, respondé este mismo correo con esta frase:\n\n“Leí y acepto la licencia ${code}”\n\n${hu}`
+    : `Asunto: Licencia ${code} – “${beat}” – ulyses.flp\n\nHola ${nom}!\n\nTe adjunto la ${TIPOS[d.tipo].toLowerCase()} N.º ${code} del beat “${beat}”. Leela con atención: ahí están los usos permitidos, los créditos y tus obligaciones.\n\nPara confirmarla, respondé este mismo correo con esta frase:\n\n“Leí y acepto la licencia ${code}”\n\n${hu}`;
+  if(d.origen==="sorteo") t += pers ? `Después pasame tus referencias y arranco. ¡Felicitaciones por ganar el sorteo!\n\n` : `Apenas me llegue tu respuesta te mando los archivos sin tag. ¡Felicitaciones por ganar el sorteo!\n\n`;
+  else if(pers) t += `Después hacé el anticipo del 50 % (${d.precio ? (d.moneda==="ARS" ? "$"+num(d.precio/2)+" ARS" : "USD "+num(d.precio/2)) : "[monto]"}) por Mercado Pago o transferencia, poniendo “${code}” en la referencia, y pasame tus referencias para arrancar.\n\n`;
+  else t += `Después hacé el pago de ${precioTxt(d).replace(PH,"")} por Mercado Pago o transferencia, poniendo “${code}” en la referencia, y te mando los archivos sin tag.\n\n`;
+  return t + `Saludos,\nulyses.flp`;
+}
+
+/* ---------- número de licencia ---------- */
+function siguiente(){
+  const y = ($("#fecha").value || hoy()).slice(0,4);
+  const max = registro.filter(r => r.code && r.code.startsWith(`UL-${y}-`)).reduce((m,r) => Math.max(m, r.num||0), 0);
+  $("#codigo").value = `UL-${y}-${String(max+1).padStart(3,"0")}`;
+}
+
+/* ---------- PDF ---------- */
+function hacerPDF(d){
+  const c = build(d);
+  const clean = s => String(s).replace(/\u0000/g, "");
+  const pdf = new window.jspdf.jsPDF({unit:"mm", format:"a4"});
+  // Fecha e id fijos: el mismo contrato da siempre el mismo archivo, y por lo tanto la misma huella.
+  pdf.setCreationDate(new Date(d.creada || `${d.fecha||hoy()}T12:00:00Z`));
+  pdf.setFileId([...String(d.code)].map(ch => ch.charCodeAt(0).toString(16).padStart(2,"0")).join("").padEnd(32,"0").slice(0,32).toUpperCase());
+  const M = 20, CW = 170, BOTTOM = 297-20;
+  let y = M;
+  const ensure = h => { if(y+h > BOTTOM){ pdf.addPage(); y = M; } };
+  const lines = (text, {size=10, style="normal", color=[23,27,37], indent=0, after=1.6}={}) => {
+    pdf.setFont("helvetica", style); pdf.setFontSize(size); pdf.setTextColor(...color);
+    const lh = size*0.3528*1.4;
+    for(const l of pdf.splitTextToSize(clean(text), CW-indent)){ ensure(lh); pdf.text(l, M+indent, y+lh*0.75); y += lh; }
+    y += after;
+  };
+  lines("ULYSES.FLP", {size:8, style:"bold", color:[91,100,117], after:1});
+  lines(c.title.toUpperCase(), {size:15, style:"bold", after:4});
+  for(const [k,val] of c.head){
+    lines(k.toUpperCase(), {size:7.5, style:"bold", color:[91,100,117], after:0.4});
+    lines(val, {size:10, after:2.4});
+  }
+  pdf.setDrawColor(210,214,224); pdf.line(M, y, M+CW, y); y += 5;
+  c.sections.forEach((s,i) => {
+    ensure(14);
+    lines(`${i+1}. ${s.h}`, {size:10.5, style:"bold", after:1});
+    for(const it of s.items){
+      if(it.t==="li"){
+        pdf.setFont("helvetica","normal"); pdf.setFontSize(10);
+        ensure(5); pdf.text("•", M+1.5, y+3.7);
+        lines(it.text, {indent:6, after:0.8});
+      } else lines(it.text, {after:1.6});
+    }
+    y += 1.5;
+  });
+  const n = pdf.getNumberOfPages();
+  for(let i=1;i<=n;i++){
+    pdf.setPage(i); pdf.setFont("helvetica","normal"); pdf.setFontSize(8); pdf.setTextColor(120,128,145);
+    pdf.text(`${d.code} · ulyses.flp · página ${i} de ${n}`, 105, 289, {align:"center"});
+  }
+  return pdf.output("blob");
+}
+
+const archivo = d => `${d.code} ${d.tipo==="personalizado"?"Beat personalizado":"Licencia "+CORTO[d.tipo]} - ${d.beat} - ${d.art.artistico||d.art.nombre}.pdf`.replace(/[\\/:*?"<>|]/g, "").slice(0,200);
+
+const sha256 = async blob => [...new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()))].map(b => b.toString(16).padStart(2,"0")).join("");
+
+async function bajar(d, blob = hacerPDF(d)){
+  const u = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = u; a.download = archivo(d); document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+
+/* ---------- validación y emisión ---------- */
+const REQ = [["p_nombre","tu nombre"],["p_dni","tu DNI"],["p_ciudad","tu ciudad"],["p_email","tu email"],["a_nombre","nombre real"],["a_artistico","nombre artístico"],["a_pais","país"],["a_doc","documento"],["a_email","email del artista"],["beat","título"]];
+function faltan(){
+  const out = [];
+  document.querySelectorAll(".missing").forEach(e => e.classList.remove("missing"));
+  const req = tipo==="personalizado" ? [...REQ, ["rondas","rondas de cambios"], ["plazo","plazo de entrega"]] : REQ;
+  for(const [id,name] of req){ const el = $("#"+id); if(!el.value.trim()){ el.classList.add("missing"); out.push(name); } }
+  if($("#origen").value==="venta" && !$("#precio").value.trim()){ $("#precio").classList.add("missing"); out.push("precio"); }
+  return out;
+}
+function fijarMail(d){
+  mailFijo = correo(d);
+  $("#mailLbl").textContent = "Correo de la "+d.code;
+  $(".mailbox").open = true;
+}
+function aviso(t, cls=""){ const m = $("#msg"); m.textContent = t; m.className = "msg "+cls; }
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = faltan();
+  if(f.length){
+    if(f.some(x => x.startsWith("tu "))) $("#prodCard").open = true;
+    return aviso("Falta completar: "+f.join(", ")+".", "bad");
+  }
+  const btn = $("#emitir"); btn.disabled = true;
+  try{
+    if(db){
+      siguiente();
+      const d = leer();
+      const ref = db.collection("licencias").doc(d.code);
+      const ya = await ref.get();
+      if(ya.exists){ siguiente(); throw {code:"dup"}; }
+      d.creada = new Date().toISOString();
+      const blob = hacerPDF(d);
+      d.huella = await sha256(blob);
+      await ref.set({...d, num:parseInt(d.code.split("-")[2],10), estado:"Enviada"});
+      guardarArtista(d.art).catch(() => {});
+      fijarMail(d);
+      try{ await bajar(d, blob); aviso(`Licencia ${d.code} emitida y guardada en el registro. Abajo está el correo con la huella para mandarla.`, "ok"); }
+      catch(err){ aviso(`Licencia ${d.code} guardada en el registro. El PDF no se bajó${err?.code==="declined"?" porque cancelaste la descarga":""}: bajalo desde el registro.`, "bad"); }
+    } else {
+      const d = leer();
+      d.creada = new Date().toISOString();
+      const blob = hacerPDF(d);
+      d.huella = await sha256(blob);
+      fijarMail(d);
+      await bajar(d, blob);
+      aviso(`PDF ${d.code} bajado. Ojo: sin conexión al registro, el número no quedó guardado.`, "bad");
+    }
+  } catch(err){
+    aviso(err?.code==="dup" ? "Ese número ya existía; recalculé el siguiente. Volvé a apretar Emitir." : "No se pudo emitir: "+(err?.message||err?.code||"error desconocido")+".", "bad");
+  } finally { btn.disabled = false; render(); }
+});
+
+/* ---------- registro ---------- */
+function pintarRegistro(){
+  const tb = $("#reg"); tb.innerHTML = "";
+  const rows = [...registro].sort((a,b) => (b.code||"").localeCompare(a.code||""));
+  $("#regEmpty").hidden = rows.length > 0;
+  $("#regCount").textContent = rows.length ? `${rows.length} emitida${rows.length>1?"s":""}` : "";
+  for(const r of rows){
+    const tr = document.createElement("tr");
+    const precio = r.origen==="sorteo" ? "Sorteo" : (r.moneda==="ARS" ? `$${num(r.precio)}` : `USD ${num(r.precio)}`);
+    tr.innerHTML = `<td class="mono"></td><td class="sub num"></td><td><span class="pill"></span></td><td></td><td></td><td class="num"></td><td></td><td></td>`;
+    const td = tr.children;
+    td[0].textContent = r.code; td[1].textContent = fechaTxt(r.fecha); td[2].firstChild.textContent = CORTO[r.tipo]||r.tipo;
+    td[3].textContent = r.beat; td[4].textContent = `${r.art?.artistico||""} (${r.art?.nombre||""})`; td[5].textContent = precio;
+    const sel = document.createElement("select"); sel.setAttribute("aria-label", "Estado de "+r.code);
+    for(const e of ESTADOS){ const o = document.createElement("option"); o.textContent = e; if(e===r.estado) o.selected = true; sel.append(o); }
+    sel.disabled = !db; sel.dataset.estado = r.estado;
+    sel.addEventListener("change", () => { sel.dataset.estado = sel.value; db.collection("licencias").doc(r.code).update({estado:sel.value}).catch(() => { sel.value = sel.dataset.estado = r.estado; }); });
+    td[6].append(sel);
+    if(r.huella) td[0].title = "Huella SHA-256: "+r.huella;
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost small"; b.textContent = "PDF";
+    b.addEventListener("click", async () => {
+      try{
+        const blob = hacerPDF(r);
+        const igual = !r.huella || await sha256(blob) === r.huella;
+        await bajar(r, blob);
+        aviso(igual ? `PDF ${r.code} bajado${r.huella?": coincide con la huella registrada":""}.` : `Ojo: el PDF ${r.code} que se generó ahora no coincide con la huella registrada. Usá el que mandaste por mail.`, igual ? "ok" : "bad");
+      } catch(err){ aviso(err?.code==="declined" ? "Descarga cancelada." : "No se pudo bajar el PDF.", "bad"); }
+    });
+    const bm = document.createElement("button"); bm.type = "button"; bm.className = "btn ghost small"; bm.textContent = "Mail";
+    bm.addEventListener("click", () => { fijarMail(r); $(".mailbox").scrollIntoView({block:"nearest"}); render(); });
+    td[7].append(b, " ", bm);
+    tb.append(tr);
+  }
+}
+
+/* ---------- artistas guardados ---------- */
+const ART = ["nombre","artistico","pais","docTipo","doc","email"];
+const artId = a => (a.doc ? `${a.docTipo}-${a.doc}` : a.email||"").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0,120);
+function artMsg(t, cls=""){ const m = $("#artMsg"); m.textContent = t; m.className = "msg "+cls; }
+function pintarArtistas(){
+  const sel = $("#a_guardado"), lista = Object.entries(artistas)
+    .sort(([,a],[,b]) => (a.artistico||a.nombre).localeCompare(b.artistico||b.nombre, "es"));
+  sel.length = 1;
+  for(const [id,a] of lista){
+    const o = document.createElement("option"); o.value = id;
+    o.textContent = a.artistico ? `${a.artistico} · ${a.nombre}` : a.nombre;
+    sel.append(o);
+  }
+  sel.options[0].textContent = lista.length ? `Artista nuevo · ${lista.length} guardado${lista.length>1?"s":""}` : "Artista nuevo";
+  elegirArtista(leer().art);
+}
+function elegirArtista(a){
+  const id = artId(a), sel = $("#a_guardado");
+  sel.value = artistas[id] ? id : "";
+  $("#delArt").hidden = !sel.value;
+  $("#saveArt").textContent = sel.value ? "Actualizar artista" : "Guardar artista";
+}
+async function guardarArtista(a){
+  const id = artId(a);
+  if(!a.nombre || !id) throw {code:"faltan"};
+  const datos = Object.fromEntries(ART.map(k => [k, a[k]||""]));
+  artistas[id] = datos; store.set("artistas", artistas);
+  if(db) await db.collection("artistas").doc(id).set({...datos, guardado:new Date().toISOString()});
+  pintarArtistas();
+  return datos;
+}
+$("#a_guardado").addEventListener("change", e => {
+  const a = artistas[e.target.value] || {nombre:"",artistico:"",pais:"Argentina",docTipo:"DNI",doc:"",email:""};
+  for(const k of ART) $("#a_"+k).value = a[k]||"";
+  document.querySelectorAll(".missing").forEach(x => x.classList.remove("missing"));
+  artMsg(""); render();
+});
+$("#saveArt").addEventListener("click", async () => {
+  const a = leer().art;
+  try{ await guardarArtista(a); artMsg(`${a.artistico||a.nombre} guardado.`, "ok"); }
+  catch(e){ artMsg(e?.code==="faltan" ? "Para guardarlo poné al menos el nombre real y el documento o el email." : "Quedó guardado solo en este navegador.", "bad"); }
+});
+let borrarArmado = null;
+$("#delArt").addEventListener("click", async () => {
+  const id = $("#a_guardado").value, b = $("#delArt");
+  if(!id) return;
+  if(borrarArmado !== id){ borrarArmado = id; b.textContent = "¿Seguro?"; setTimeout(() => { borrarArmado = null; b.textContent = "Borrar"; }, 3000); return; }
+  borrarArmado = null; b.textContent = "Borrar";
+  const nom = artistas[id].artistico || artistas[id].nombre;
+  delete artistas[id]; store.set("artistas", artistas);
+  try{ if(db) await db.collection("artistas").doc(id).delete(); artMsg(`${nom} borrado de la lista. Sus licencias siguen en el registro.`, "ok"); }
+  catch(e){ artMsg("No se pudo borrar del registro.", "bad"); }
+  pintarArtistas();
+});
+
+/* ---------- tus datos ---------- */
+function ponerProd(){
+  for(const k of ["nombre","dni","ciudad","email"]) $("#p_"+k).value = prod[k]||"";
+  const ok = prod.nombre && prod.dni && prod.ciudad && prod.email;
+  $("#prodCard").open = !ok;
+  $("#prodHint").textContent = ok ? `${prod.nombre} · DNI ${prod.dni} · ${prod.ciudad}` : "Completá tus datos una vez: van en todas las licencias";
+}
+$("#saveProd").addEventListener("click", async () => {
+  prod = {nombre:$("#p_nombre").value.trim(), dni:$("#p_dni").value.trim(), ciudad:$("#p_ciudad").value.trim(), email:$("#p_email").value.trim()};
+  store.set("prod", prod);
+  const m = $("#prodMsg");
+  try{ if(db) await db.doc("config/productor").set(prod); m.textContent = "Guardado."; m.className = "msg ok"; ponerProd(); }
+  catch(e){ m.textContent = "Quedó guardado solo en este navegador."; m.className = "msg bad"; }
+  render();
+});
+for(const k of ["nombre","dni","ciudad","email"]) $("#p_"+k).addEventListener("input", () => { prod[k] = $("#p_"+k).value.trim(); render(); });
+
+/* ---------- controles ---------- */
+function ponerTipo(t){
+  tipo = t; mailFijo = null;
+  const pers = t==="personalizado";
+  document.querySelectorAll("#tipoSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v===t)));
+  $("#antLbl").hidden = $("#masterLbl").hidden = t!=="exclusiva";
+  $("#rondasLbl").hidden = $("#plazoLbl").hidden = !pers;
+  $("#beatH").textContent = pers ? "Encargo y precio" : "Beat y precio";
+  $("#beatLbl").textContent = pers ? "Título provisorio de la canción" : "Título del beat";
+  $("#precioTxt").textContent = pers ? "Precio total (el anticipo es el 50 %)" : "Precio";
+  ponerPrecio(); render();
+}
+function ponerPrecio(){
+  const cat = $("#catalogo").value;
+  for(const t of ["premium","personalizado"]) document.querySelector(`#tipoSeg [data-v="${t}"]`).disabled = cat==="viejo";
+  if(cat==="viejo" && (tipo==="premium" || tipo==="personalizado")){ return ponerTipo("basica"); }
+  const usd = $("#moneda").value==="USD";
+  document.querySelectorAll("#tipoSeg button").forEach(b => {
+    const x = PRECIOS[cat][b.dataset.v], tp = b.querySelector(".tp");
+    if(!x){ tp.textContent = "—"; return; }
+    const txt = usd ? `USD ${x[1]}` : `$${num(x[0]/1000)}k`;
+    tp.textContent = b.dataset.v==="personalizado" ? "Desde "+txt : txt;
+  });
+  const pr = PRECIOS[cat][tipo];
+  if(pr) $("#precio").value = $("#moneda").value==="ARS" ? pr[0] : pr[1];
+  $("#precioLbl").hidden = $("#origen").value==="sorteo";
+}
+document.querySelectorAll("#tipoSeg button").forEach(b => b.addEventListener("click", () => ponerTipo(b.dataset.v)));
+$("#catalogo").addEventListener("change", () => { ponerPrecio(); render(); });
+$("#moneda").addEventListener("change", () => { ponerPrecio(); render(); });
+$("#origen").addEventListener("change", () => { ponerPrecio(); render(); });
+$("#fecha").addEventListener("change", () => { siguiente(); render(); });
+$("#form").addEventListener("input", e => { e.target.classList.remove("missing"); mailFijo = null; render(); });
+$("#limpiar").addEventListener("click", () => {
+  for(const id of ["a_nombre","a_artistico","a_doc","a_email","beat","bpm","master"]) $("#"+id).value = "";
+  $("#anteriores").value = "0"; $("#rondas").value = "2"; $("#plazo").value = "15"; aviso(""); render();
+});
+$("#copyMail").addEventListener("click", async e => {
+  e.preventDefault(); e.stopPropagation();
+  const t = $("#mail").textContent, b = $("#copyMail");
+  try{ await navigator.clipboard.writeText(t); b.textContent = "Copiado"; }
+  catch(err){ $(".mailbox").open = true; const r = document.createRange(); r.selectNodeContents($("#mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Seleccionado"; }
+  setTimeout(() => b.textContent = "Copiar", 1600);
+});
+
+/* ---------- agujero negro de la cabecera ---------- */
+(() => {
+  const cv = $("#hole"), ctx = cv.getContext("2d");
+  const W = 300, H = 150, dpr = Math.min(2, window.devicePixelRatio||1);
+  cv.width = W*dpr; cv.height = H*dpr; ctx.scale(dpr, dpr);
+  const cx = W/2, cy = H/2+2, R = 26, TILT = .26;
+  const P = Array.from({length:900}, () => {
+    const r = R*(1.35 + Math.pow(Math.random(),1.8)*2.6);
+    return {r, a:Math.random()*Math.PI*2, w:.5/Math.pow(r/R,1.5), s:Math.random()*1.1+.3, b:Math.random()};
+  });
+  const stars = Array.from({length:40}, () => ({x:Math.random()*W, y:Math.random()*H, o:Math.random()*.5+.1}));
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t0 = performance.now();
+  function dot(p, front){
+    const x = cx + Math.cos(p.a)*p.r, y = cy + Math.sin(p.a)*p.r*TILT;
+    if((Math.sin(p.a) > 0) !== front) return;
+    const near = 1 - Math.min(1, (p.r/R - 1.35)/2.6);
+    ctx.globalAlpha = .25 + near*.65*(.6+p.b*.4);
+    ctx.fillStyle = near > .7 ? "#ffffff" : "#a6d4ff";
+    ctx.fillRect(x, y, p.s, p.s);
+  }
+  function frame(now){
+    const dt = Math.min(50, now - t0); t0 = now;
+    ctx.clearRect(0, 0, W, H);
+    for(const s of stars){ ctx.globalAlpha = s.o; ctx.fillStyle = "#c9dcff"; ctx.fillRect(s.x, s.y, .8, .8); }
+    const g = ctx.createRadialGradient(cx, cy, R*.8, cx, cy, R*3.4);
+    g.addColorStop(0, "rgba(98,176,255,.28)"); g.addColorStop(1, "rgba(98,176,255,0)");
+    ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for(const p of P){ if(!quieto) p.a += p.w*dt*.004; dot(p, false); }
+    ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fillStyle = "#020408"; ctx.fill();
+    ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(190,225,255,.75)"; ctx.shadowColor = "#62b0ff"; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0;
+    for(const p of P) dot(p, true);
+    ctx.globalAlpha = 1;
+    if(!quieto && !document.hidden) requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange", () => { if(!document.hidden && !quieto){ t0 = performance.now(); requestAnimationFrame(frame); } });
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- arranque ---------- */
+function estado(cls, txt){ $("#dbdot").className = "dot "+cls; $("#dbtext").textContent = txt; }
+function iniciar(){
+  const b = store.get("borrador");
+  if(b){
+    tipo = TIPOS[b.tipo] ? b.tipo : "basica";
+    for(const [id,val] of [["catalogo",b.catalogo],["origen",b.origen],["a_nombre",b.art?.nombre],["a_artistico",b.art?.artistico],["a_pais",b.art?.pais],["a_docTipo",b.art?.docTipo],["a_doc",b.art?.doc],["a_email",b.art?.email],["beat",b.beat],["bpm",b.bpm],["moneda",b.moneda],["anteriores",b.anteriores],["master",b.master],["rondas",b.rondas],["plazo",b.plazo]])
+      if(val!==undefined && val!==null) $("#"+id).value = val;
+  }
+  prod = {...prod, ...(store.get("prod")||{})};
+  artistas = store.get("artistas") || {};
+  $("#fecha").value = hoy();
+  ponerProd(); ponerTipo(tipo);
+  if(b?.precio) $("#precio").value = b.precio;
+  siguiente(); render(); pintarRegistro(); pintarArtistas();
+}
+iniciar();
+
+(async () => {
+  let listo = false;
+  const timer = setTimeout(() => { if(!listo) estado("bad", "Sin registro: los números no se guardan"); }, 10000);
+  db = localDB;
+  if(!db){ clearTimeout(timer); estado("bad", "Sin registro: los números no se guardan"); return; }
+  try{
+    const c = await db.doc("config/productor").get();
+    if(c.exists){ prod = {...prod, ...c.data()}; store.set("prod", prod); ponerProd(); render(); }
+  }catch(e){}
+  db.collection("artistas").onSnapshot(snap => {
+    artistas = {};
+    for(const d of snap.docs){ const a = d.data(); artistas[artId(a)] = Object.fromEntries(ART.map(k => [k, a[k]||""])); }
+    store.set("artistas", artistas); pintarArtistas();
+  }, () => {});
+  db.collection("licencias").onSnapshot(snap => {
+    listo = true; clearTimeout(timer);
+    registro = snap.docs.map(d => d.data());
+    estado("ok", `Registro en este dispositivo · ${registro.length} licencia${registro.length===1?"":"s"}`);
+    siguiente(); render(); pintarRegistro();
+  }, err => { listo = true; clearTimeout(timer); estado("bad", "El registro no responde ("+err.code+")"); });
+})();
+</script>
+
+
+
+<div style="max-width:1220px;margin:24px auto 0;display:flex;gap:10px;flex-wrap:wrap;font:12px var(--f-mono)">
+<button type="button" onclick="exportarCopia()" style="background:none;color:var(--muted);border:1px solid var(--line-2);border-radius:8px;padding:8px 12px">Exportar copia</button>
+<button type="button" onclick="document.getElementById('imp').click()" style="background:none;color:var(--muted);border:1px solid var(--line-2);border-radius:8px;padding:8px 12px">Importar copia</button>
+<input id="imp" type="file" accept="application/json" hidden onchange="importarCopia(this.files[0]);this.value=''">
+</div>
+<script>if("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</body></html>
